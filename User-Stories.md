@@ -21,4 +21,4 @@
    * UPDATE
        * When viewing an observation that I have identified, I should be able to change my suggested ID to another taxa or change the comment.
    * DELETE
-       * If my identification was wrong, I should be able to delete an observation.
+       * If my identification was wrong, I should be able to delete an observation that I made (with confirmation).
