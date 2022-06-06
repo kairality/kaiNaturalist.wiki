@@ -1,8 +1,4 @@
-* Users
-   * CREATE
-   * READ
-   * UPDATE
-   * DELETE
+
 * Observations
    * CREATE
        * As a logged in user I want to be able to upload my natural observations and tag them with a location to show where it came from. If I have an idea of what it is, I want to be able to suggest a taxa to the community.  
