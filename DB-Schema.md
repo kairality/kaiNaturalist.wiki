@@ -6,6 +6,8 @@ Taxa will be expanded a few levels as I decide how deep to go in with taxonomy. 
 ```
 
 // Creating tables
+
+// Creating tables
 Table users as U {
   id int [pk, increment] // auto-increment
   username varcharacter
@@ -42,6 +44,33 @@ Table taxa as T {
   common_name varcharacter
 }
 
+Table kingdom as K {
+  id int [pk, increment]
+  scientific_name varcharacter
+  common_name varcharacter
+}
+
+Table phylum as P {
+  id int [pk, increment]
+  kingdom_id kingdom_id
+  scientific_name varcharacter
+  common_name varcharacter
+}
+
+Table class as C {
+  id int [pk, increment]
+  phylum_id int
+  scientific_name varcharacter
+  common_name varcharacter
+}
+
+Table family as F {
+  id int [pk, increment]
+  class_id int
+  scientific_name varcharacter
+  common_name varcharacter
+}
+
 Ref: "users"."id" < "observations"."id"
 
 Ref: "users"."id" < "identifications"."user_id"
@@ -51,4 +80,11 @@ Ref: "observations"."id" < "identifications"."observation_id"
 Ref: "taxa"."id" < "observations"."taxon_id"
 
 Ref: "taxa"."id" < "identifications"."observation_id"
+
+
+Ref: "kingdom"."id" < "phylum"."kingdom_id"
+
+Ref: "phylum"."id" < "class"."phylum_id"
+
+Ref: "class"."id" < "family"."class_id"
 ```
