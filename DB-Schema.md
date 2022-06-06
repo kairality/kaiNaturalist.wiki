@@ -1,7 +1,8 @@
 Taxa will be expanded a few levels as I decide how deep to go in with taxonomy.  The current plan I think is to limit identifications to family level.  (Kingdom > Phylum > Class > Family ) before diving into things like Genus/Species (where I'd need millions of rows) for simplicity in generating seeder data on the project.
 
-![image](https://user-images.githubusercontent.com/8377372/172254230-00d1b4bb-f15d-4a16-8860-40cb3a049d9e.png)
+I added the Kingdom > Phylum Class > Family side schema as an  example of the type of taxa I would allow, but this will be seeded via API (I will use the iNaturalist API to generate taxonomy objects (https://api.inaturalist.org/v1/docs/)
 
+![image](https://user-images.githubusercontent.com/8377372/172254230-00d1b4bb-f15d-4a16-8860-40cb3a049d9e.png)
 
 ```
 
