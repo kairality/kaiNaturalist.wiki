@@ -2,12 +2,10 @@ Taxa will be expanded a few levels as I decide how deep to go in with taxonomy. 
 
 I added the Kingdom > Phylum Class > Family side schema as an  example of the type of taxa I would allow, but this will be seeded via API (I will use the iNaturalist API to generate taxonomy objects (https://api.inaturalist.org/v1/docs/)
 
-![image](https://user-images.githubusercontent.com/8377372/172254230-00d1b4bb-f15d-4a16-8860-40cb3a049d9e.png)
+![image](https://user-images.githubusercontent.com/8377372/172265788-95ce269a-12a2-4a96-ba2b-73504e1099e6.png)
+
 
 ```
-
-// Creating tables
-
 // Creating tables
 Table users as U {
   id int [pk, increment] // auto-increment
@@ -21,6 +19,7 @@ Table observations as O {
   id int [pk, increment]
   user_id int
   taxon_id int
+  img_url varchar
   latitude float
   longtitude float
   description text
