@@ -1,8 +1,11 @@
 Taxa will be expanded a few levels as I decide how deep to go in with taxonomy.  The current plan I think is to limit identifications to family level.  (Kingdom > Phylum > Class > Family ) before diving into things like Genus/Species (where I'd need millions of rows) for simplicity in generating seeder data on the project.
 
-I added the Kingdom > Phylum Class > Family side schema as an  example of the type of taxa I would allow, but this will be seeded via API (I will use the iNaturalist API to generate taxonomy objects (https://api.inaturalist.org/v1/docs/)
+All of the sub-tables below "taxa" are seeded and not part of CRUD, only used for metadata / tree traversal.
 
-![image](https://user-images.githubusercontent.com/8377372/172265788-95ce269a-12a2-4a96-ba2b-73504e1099e6.png)
+![Untitled (1)](https://user-images.githubusercontent.com/8377372/172713057-b99b0b10-8d1d-445d-aa80-a1b7ae52c562.png)
+
+
+
 
 
 ```
@@ -18,6 +21,7 @@ Table users as U {
 Table observations as O {
   id int [pk, increment]
   user_id int
+  date date
   taxon_id int
   img_url varchar
   latitude float
@@ -42,36 +46,66 @@ Table taxa as T {
   id int [pk, increment]
   scientific_name varcharacter
   common_name varcharacter
-}
-
-Table kingdom as K {
-  id int [pk, increment]
-  scientific_name varcharacter
-  common_name varcharacter
-}
-
-Table phylum as P {
-  id int [pk, increment]
-  kingdom_id kingdom_id
-  scientific_name varcharacter
-  common_name varcharacter
-}
-
-Table class as C {
-  id int [pk, increment]
+  kingdom_id int
   phylum_id int
-  scientific_name varcharacter
-  common_name varcharacter
-}
-
-Table family as F {
-  id int [pk, increment]
   class_id int
-  scientific_name varcharacter
-  common_name varcharacter
+  order_id int
+  family_id int
+  external_url varcharacter
+  external_rank int
 }
 
-Ref: "users"."id" < "observations"."id"
+Table kingdoms as K {
+  id int [pk, increment]
+  scientific_name varcharacter
+  common_name varcharacter
+  external_id int
+  rank enum
+  parent_rank enum
+  parent_taxon_id int
+}
+
+Table phyla as P {
+  id int [pk, increment]
+  scientific_name varcharacter
+  common_name varcharacter
+  external_id int
+  rank enum
+  parent_rank enum
+  parent_taxon_id int
+}
+
+Table classes as C {
+  id int [pk, increment]
+  scientific_name varcharacter
+  common_name varcharacter
+  external_id int
+  rank enum
+  parent_rank enum
+  parent_taxon_id int
+}
+
+Table orders as Ord {
+  id int [pk, increment]
+  scientific_name varcharacter
+  common_name varcharacter
+  external_id int
+  rank enum
+  parent_rank enum
+  parent_taxon_id int
+}
+
+Table families as F {
+  id int [pk, increment]
+  scientific_name varcharacter
+  common_name varcharacter
+  external_id int
+  rank enum
+  parent_rank enum
+  parent_taxon_id int
+}
+
+Ref: "users"."id" < "observations"."user_id"
 
 Ref: "users"."id" < "identifications"."user_id"
 
@@ -79,12 +113,25 @@ Ref: "observations"."id" < "identifications"."observation_id"
 
 Ref: "taxa"."id" < "observations"."taxon_id"
 
-Ref: "taxa"."id" < "identifications"."observation_id"
+Ref: "taxa"."id" < "identifications"."taxon_id"
+
+Ref: "kingdoms"."id" < "phyla"."parent_taxon_id"
 
 
-Ref: "kingdom"."id" < "phylum"."kingdom_id"
+Ref: "phyla"."id" < "classes"."parent_taxon_id"
 
-Ref: "phylum"."id" < "class"."phylum_id"
+Ref: "classes"."id" < "orders"."parent_taxon_id"
 
-Ref: "class"."id" < "family"."class_id"
+Ref: "orders"."id" < "families"."parent_taxon_id"
+
+
+Ref: "taxa"."kingdom_id" > "kingdoms"."id"
+
+Ref: "taxa"."phylum_id" > "phyla"."id"
+
+Ref: "taxa"."class_id" > "classes"."id"
+
+Ref: "taxa"."order_id" > "orders"."id"
+
+Ref: "taxa"."family_id" > "families"."id"
 ```
